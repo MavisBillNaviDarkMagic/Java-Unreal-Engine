@@ -1,53 +1,69 @@
-> Edited for use in IDX on 07/09/12
+# Java-Unreal Hybrid Project
 
-# Welcome to your Expo app 👋
+This project demonstrates a hybrid application architecture combining a Java-based server with an Unreal Engine client. The Java server provides backend services, while the Unreal Engine client offers a rich graphical interface.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Prerequisites
 
-## Get started
+Before you begin, ensure you have the following software installed:
 
-#### Android
+*   **Java Development Kit (JDK):** Version 11 or higher.
+*   **Apache Maven:** To build and run the Java server.
+*   **Unreal Engine:** To run the client application.
 
-Android previews are defined as a `workspace.onStart` hook and started as a vscode task when the workspace is opened/started.
+## Getting Started
 
-Note, if you can't find the task, either:
-- Rebuild the environment (using command palette: `IDX: Rebuild Environment`), or
-- Run `npm run android -- --tunnel` command manually run android and see the output in your terminal. The device should pick up this new command and switch to start displaying the output from it.
+Follow these instructions to get the project up and running on your local machine.
 
-In the output of this command/task, you'll find options to open the app in a
+### 1. Clone the Repository
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You'll also find options to open the app's developer menu, reload the app, and more.
-
-#### Web
-
-Web previews will be started and managred automatically. Use the toolbar to manually refresh.
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+First, clone the project repository from GitHub:
 
 ```bash
-npm run reset-project
+git clone <repository-url>
+cd <repository-folder>
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Run the Java Server
 
-## Learn more
+The Java server is a Spring Boot application located in the `java_unreal_hybrid/java_server` directory.
 
-To learn more about developing your project with Expo, look at the following resources:
+1.  **Navigate to the server directory:**
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+    ```bash
+    cd java_unreal_hybrid/java_server
+    ```
 
-## Join the community
+2.  **Build the project using Maven:**
 
-Join our community of developers creating universal apps.
+    ```bash
+    mvn clean install
+    ```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+3.  **Run the server:**
+
+    ```bash
+    mvn spring-boot:run
+    ```
+
+    Alternatively, you can run the packaged application:
+
+    ```bash
+    java -jar target/java-server-0.0.1-SNAPSHOT.jar
+    ```
+
+The server should now be running on `http://localhost:8080`.
+
+### 3. Run the Unreal Engine Client
+
+The Unreal Engine client is located in the `java_unreal_hybrid/unreal_client` directory.
+
+1.  **Open the Unreal Engine project:**
+    *   Launch the Unreal Engine editor.
+    *   Click on "Browse" and navigate to the `java_unreal_hybrid/unreal_client` directory.
+    *   Select the `YourProject.uproject` file to open the project.  *(Note: You may need to rename `YourProject.uproject` to match your project's name)*.
+
+2.  **Compile and Run:**
+    *   Once the project is open, click the "Play" button in the editor toolbar to run the client.
+    *   If you need to compile the project, you can do so from within the Unreal Editor.
+
+The Unreal client should now be running and will be able to communicate with the Java server.
